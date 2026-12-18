@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react"
-import { useSearchParams } from "react-router-dom"
+import { useSearchParams, Link } from "react-router-dom"
 import { useMeta } from "../hooks/useMeta"
 import { usePlace } from "../context/PlaceContext"
 import TabBar from "../components/TabBar"
-import AdCarousel from "../components/AdCarousel"
 import SellerCard from "../components/SellerCard"
 import AddButton from "../components/AddButton"
 import AddListing from "../components/AddListing"
+import AdCarousel from "../components/AdCarousel"
 import API from "../api"
 
 const Home = () => {
@@ -26,35 +26,35 @@ const Home = () => {
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState("")
     const [reload, setReload] = useState(0)
+    const [adding, setAdding] = useState(false)
+    const [search, setSearch] = useState("")
+    const [view, setView] = useState("main")
+    const [requests, setRequests] = useState([])
 
     useEffect(() => {
         if (!active) return
         setLoading(true)
         setError("")
         if (view === "requests") {
-            const params = new URLSearchParams({ section: active })
-            if (filters.state) params.set("state", filters.state)
-            API.get(`/requests?${params.toString()}`)
+            const p = new URLSearchParams({ section: active })
+            if (filters.state) p.set("state", filters.state)
+            API.get(`/requests?${p.toString()}`)
                 .then((res) => setRequests(res.data.requests))
                 .catch(() => setError("Could not load requests. Is the server running?"))
                 .finally(() => setLoading(false))
             return
         }
-        const params = new URLSearchParams()
-        if (search.trim()) params.set("q", search.trim())
-        else params.set("section", active)
-        if (filters.state) params.set("state", filters.state)
-        API.get(`/listings?${params.toString()}`)
+        const p = new URLSearchParams()
+        if (search.trim()) p.set("q", search.trim())
+        else p.set("section", active)
+        if (filters.state) p.set("state", filters.state)
+        API.get(`/listings?${p.toString()}`)
             .then((res) => setGroups(res.data.groups))
             .catch(() => setError("Could not load listings. Is the server running?"))
             .finally(() => setLoading(false))
     }, [active, filters.state, reload, search, view])
 
     const where = filters.state ? filters.state : "all of Nigeria"
-    const [adding, setAdding] = useState(false)
-    const [search, setSearch] = useState("")
-    const [view, setView] = useState("main")
-    const [requests, setRequests] = useState([])
 
     return (
         <>
@@ -98,7 +98,7 @@ const Home = () => {
                                 )}
                                 <div className="feed">
                                     {requests.map((r) => (
-                                        <div key={r._id} className="request-card">
+                                        <Link to={`/seller/${r.requester?._id || r.requester}`} key={r._id} className="request-card" style={{ display: "block" }}>
                                             <div className="seller-row">
                                                 <div className="avatar round" style={{ backgroundImage: `url(${r.requester?.avatar || ""})` }} />
                                                 <div>
@@ -114,7 +114,7 @@ const Home = () => {
                                                     ))}
                                                 </div>
                                             )}
-                                        </div>
+                                        </Link>
                                     ))}
                                 </div>
                             </>
