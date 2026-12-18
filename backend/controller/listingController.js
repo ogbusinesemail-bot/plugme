@@ -9,14 +9,21 @@ import { isFilled, parseMoney, isValidImageUrl } from "../utils/validate.js"
 // their photo, their name, their first items, and "view all" if they have more.
 const getListings = async (req, res) => {
     try {
-        const { section, state } = req.query
+        const { section, state, q } = req.query
 
-        // The section must be one of the 7 tabs. A bad value is rejected with a clean message.
-        if (!SECTION_KEYS.includes(section)) {
-            return res.status(400).json({ message: "Unknown section" })
+        const query = {}
+        // With a search term, the tab filter is optional; otherwise a tab is required.
+        if (q && q.trim()) {
+            const rx = new RegExp(q.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i")
+            query.$or = [{ title: rx }, { description: rx }, { category: rx }]
+            if (SECTION_KEYS.includes(section)) query.section = section
+        } else {
+            // The section must be one of the 7 tabs. A bad value is rejected with a clean message.
+            if (!SECTION_KEYS.includes(section)) {
+                return res.status(400).json({ message: "Unknown section" })
+            }
+            query.section = section
         }
-
-        const query = { section }
         // The state filter is optional: no valid state in the link -> listings from everywhere.
         if (isValidState(state)) query.state = state
 

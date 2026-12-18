@@ -2,7 +2,7 @@ import { Link } from "react-router-dom"
 
 // One card per SELLER on the home page: up to 3 rounded item thumbnails,
 // then a seller row with circular avatar, bold name, muted category, and a badge.
-const SellerCard = ({ group, showSection }) => {
+const SellerCard = ({ group, showSection, variant }) => {
     const { seller, items } = group
 
     const shown = items.slice(0, 3) // at most 3 thumbnails on the card

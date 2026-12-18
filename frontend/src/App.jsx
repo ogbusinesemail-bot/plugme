@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import Header from "./components/Header"
 import PlacePicker from "./components/PlacePicker"
-import BottomNav from "./components/BottomNav"
 import Home from "./pages/Home"
 import Profile from "./pages/Profile"
 import Seller from "./pages/Seller"
@@ -20,8 +19,7 @@ const App = () => {
                 <Route path="/seller/:id" element={<Seller />} />
             </Routes>
 
-            <BottomNav />
-        </BrowserRouter>
+                    </BrowserRouter>
     )
 }
 
