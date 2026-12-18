@@ -4,7 +4,6 @@ import { useMeta } from "../hooks/useMeta"
 import { usePlace } from "../context/PlaceContext"
 import TabBar from "../components/TabBar"
 import SellerCard from "../components/SellerCard"
-import AddButton from "../components/AddButton"
 import AddListing from "../components/AddListing"
 import AdCarousel from "../components/AdCarousel"
 import API from "../api"
@@ -12,7 +11,7 @@ import API from "../api"
 const Home = () => {
     const { sections: metaSections, loading: metaLoading, error: metaError } = useMeta()
     const sections = Object.keys(metaSections || {}).length ? metaSections : {
-        marketplace: { label: "Marketplace" }, hostel: { label: "Hostel" }, food: { label: "Food" },
+        marketplace: { label: "Marketplace" }, accommodation: { label: "Accommodation" }, food: { label: "Food" },
         events: { label: "Events" }, jobs: { label: "Jobs" }, services: { label: "Services" }, transport: { label: "Transport" },
     }
     const { filters } = usePlace()
@@ -59,8 +58,7 @@ const Home = () => {
     return (
         <>
         <div className="hero">
-            <span className="hero-badge">PLUG TO EVERYTHING</span>
-            <h1 className="hero-title">EVERYTHING CAMPUS. ONE <span className="grad">PLUG.</span></h1>
+            <h1 className="hero-title">YOUR CAMPUS. YOUR <span className="grad">PLUG.</span></h1>
             <p className="hero-sub">Jobs, food, housing and more in your state.</p>
             <input
                 className="search-bar"
@@ -69,7 +67,7 @@ const Home = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
             />
-            <button className="hero-cta" onClick={() => setAdding(true)}>Post a listing</button>
+            <button className="hero-cta" onClick={() => setAdding(true)}>+ Post a listing</button>
         </div>
 
             <AdCarousel />
@@ -136,7 +134,6 @@ const Home = () => {
                 )}
             </main>
 
-            <AddButton onClick={() => setAdding(true)} />
             {adding && (
                 <AddListing
                     section={active}

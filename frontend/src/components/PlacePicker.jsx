@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo } from "react"
 import { usePlace } from "../context/PlaceContext"
 import { useMeta } from "../hooks/useMeta"
 
-// The popup for choosing a state.
 const PlacePicker = () => {
     const { pickerOpen, firstVisit, state: savedState, closePicker, choose, browseEverything } = usePlace()
     const { states, loading, error } = useMeta()
@@ -27,12 +26,12 @@ const PlacePicker = () => {
         return () => window.removeEventListener("keydown", onKey)
     }, [pickerOpen, firstVisit])
 
-    if (!pickerOpen) return null
-
     const filtered = useMemo(() => {
         const q = query.trim().toLowerCase()
         return q ? states.filter((s) => s.toLowerCase().includes(q)) : states
     }, [states, query])
+
+    if (!pickerOpen) return null
 
     return (
         <div className="modal-backdrop" onClick={firstVisit ? undefined : closePicker}>

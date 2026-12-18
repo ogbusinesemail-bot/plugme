@@ -198,8 +198,9 @@ img { max-width: 100%; }
 
 /* ---- ad carousel ---- */
 .ad-wrap { width: 100%; position: relative; }
-.ad-slide { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 16px; overflow: hidden; }
-.ad-img { max-height: 48px; max-width: 180px; object-fit: contain; }
+.ad-slide { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 16px; overflow: hidden; }
+.ad-img { max-height: 110px; max-width: 260px; object-fit: contain; }
+.ad-img { max-height: 110px; max-width: 260px; object-fit: contain; }
 .ad-brand { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
 .ad-tag { font-size: 14px; opacity: 0.8; }
 .ad-dots { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }

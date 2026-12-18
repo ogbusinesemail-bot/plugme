@@ -15,8 +15,8 @@ export const SECTIONS = {
             "Other",
         ],
     },
-    hostel: {
-        label: "Hostel",
+    accommodation: {
+        label: "Accommodation",
         categories: ["Single Room", "Self Contain", "Shared Apartment", "Flat & Share", "Shortlet", "Other"],
     },
     food: {

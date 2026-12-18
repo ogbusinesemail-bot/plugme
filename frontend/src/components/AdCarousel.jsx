@@ -2,11 +2,11 @@ import { useEffect, useState } from "react"
 
 // Full-width ad banner that rotates every 30 seconds with dots.
 const ADS = [
-    { brand: "MTN", tagline: "Everywhere you go", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/MTN_Logo.svg/320px-MTN_Logo.svg.png", bg: "#ffcc00", fg: "#000" },
-    { brand: "Coca-Cola", tagline: "Taste the feeling", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Coca-Cola_logo.svg/320px-Coca-Cola_logo.svg.png", bg: "#e4002b", fg: "#fff" },
-    { brand: "Munch It", tagline: "Snack on", img: "", bg: "#f59e0b", fg: "#1a1a1a" },
-    { brand: "Airtel", tagline: "Get connected", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Airtel_logo.svg/320px-Airtel_logo.svg.png", bg: "#e40000", fg: "#fff" },
-    { brand: "GTBank", tagline: "Banking made easy", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/GTBank_logo.svg/320px-GTBank_logo.svg.png", bg: "#f26522", fg: "#fff" },
+    { brand: "MTN", tagline: "Everywhere you go", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5imm-qSdFrCj7q24KZVBMtkDlvUstnNfzLPnt1AzpGQ&s=10", bg: "#ffcc00", fg: "#000" },
+    { brand: "Coca-Cola", tagline: "Taste the feeling", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGXEDvvh1iOg5sKlwK2l7HR4KwwVJ7joU_LF--AaC3PA&s=10", bg: "#e4002b", fg: "#fff" },
+    { brand: "Munch It", tagline: "Snack on", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCh2HRqDtp15UW3fpxoJAAIkuHrcC_wuGfzItJjXTORQ&s=10", bg: "#f59e0b", fg: "#1a1a1a" },
+    { brand: "Airtel", tagline: "Get connected", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4FmOgSlWHyC_xpZ9NMx03G72u4CqveKf0_KhRsz4Xkg&s=10", bg: "#e40000", fg: "#fff" },
+    { brand: "GTBank", tagline: "Banking made easy", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5imm-qSdFrCj7q24KZVBMtkDlvUstnNfzLPnt1AzpGQ&s=10", bg: "#f26522", fg: "#fff" },
 ]
 
 const AdCarousel = () => {
