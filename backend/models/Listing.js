@@ -17,7 +17,7 @@ const listingSchema = new mongoose.Schema(
         price: { type: Number, min: 0, max: 100000000, default: null },
 
         // Up to 5 Cloudinary image links. The first one is the cover photo.
-        images: { type: [String], default: [] },
+        images: { type: [String], default: [], validate: { validator: (v) => Array.isArray(v) && v.length <= 5, message: "Max 5 images per listing" } },
 
         // A copy of the seller's state, so filtering is fast and never changes
         // if the seller later moves to another state.
