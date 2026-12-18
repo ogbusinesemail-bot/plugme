@@ -56,6 +56,13 @@ const Home = () => {
 
     return (
         <>
+        <div className="hero">
+            <span className="hero-badge">PLUG TO EVERYTHING</span>
+            <h1 className="hero-title">FIND IT. PLUG <span className="grad">IN.</span></h1>
+            <p className="hero-sub">Jobs, food, housing and more in your state.</p>
+            <button className="hero-cta" onClick={() => setAdding(true)}>Post a listing</button>
+        </div>
+
             <TabBar tabs={tabs} active={active} onChange={(key) => setParams({ tab: key }, { replace: true })} />
 
             <main className="page">
