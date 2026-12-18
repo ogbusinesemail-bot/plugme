@@ -8,6 +8,7 @@ import connectDB from "./config/db.js"
 import userRoute from "./route/userRoute.js"
 import metaRoute from "./route/metaRoute.js"
 import listingRoute from "./route/listingRoute.js"
+import requestRoute from "./route/requestRoute.js"
 import uploadRoute from "./route/uploadRoute.js"
 import { apiLimiter } from "./middleware/rateLimit.js"
 import { notFound, errorHandler } from "./middleware/errorHandler.js"
@@ -52,6 +53,7 @@ app.use("/api", apiLimiter)
 app.use("/api/user", userRoute) // login, profile, numbers, category profiles
 app.use("/api/meta", metaRoute) // the list of states and the 7 tabs
 app.use("/api/listings", listingRoute) // browsing and creating listings
+app.use("/api/requests", requestRoute) // user requests per section
 app.use("/api/upload", uploadRoute) // images to Cloudinary
 
 app.get("/", (req, res) => res.send("PlugMe API is running"))

@@ -30,6 +30,15 @@ const Home = () => {
         if (!active) return
         setLoading(true)
         setError("")
+        if (view === "requests") {
+            const params = new URLSearchParams({ section: active })
+            if (filters.state) params.set("state", filters.state)
+            API.get(`/requests?${params.toString()}`)
+                .then((res) => setRequests(res.data.requests))
+                .catch(() => setError("Could not load requests. Is the server running?"))
+                .finally(() => setLoading(false))
+            return
+        }
         const params = new URLSearchParams()
         if (search.trim()) params.set("q", search.trim())
         else params.set("section", active)
@@ -38,11 +47,13 @@ const Home = () => {
             .then((res) => setGroups(res.data.groups))
             .catch(() => setError("Could not load listings. Is the server running?"))
             .finally(() => setLoading(false))
-    }, [active, filters.state, reload, search])
+    }, [active, filters.state, reload, search, view])
 
     const where = filters.state ? filters.state : "all of Nigeria"
     const [adding, setAdding] = useState(false)
     const [search, setSearch] = useState("")
+    const [view, setView] = useState("main")
+    const [requests, setRequests] = useState([])
 
     return (
         <>
@@ -62,27 +73,62 @@ const Home = () => {
 
             <TabBar tabs={tabs} active={active} onChange={(key) => setParams({ tab: key }, { replace: true })} />
 
+            <div className="subtabs">
+                <button className={view === "main" ? "subtab active" : "subtab"} onClick={() => setView("main")}>Main</button>
+                <button className={view === "requests" ? "subtab active" : "subtab"} onClick={() => setView("requests")}>Requests</button>
+            </div>
+
             <main className="page">
                 {metaError && <p className="error">{metaError}</p>}
                 {error && <p className="error">{error}</p>}
-                {loading && <p className="muted">Loading listings...</p>}
+                {loading && <p className="muted">Loading...</p>}
 
                 {active && (
                     <>
-                        <h2 className="section-title">{sections[active].label}</h2>
+                        <h2 className="section-title">{sections[active].label} {view === "requests" ? "Requests" : ""}</h2>
                         <p className="muted">Showing results for <strong>{where}</strong></p>
 
-                        {!loading && groups.length === 0 && (
-                            <div className="empty-box">
-                                Nothing here yet in {where}. Be the first to post with the + button.
-                            </div>
+                        {view === "requests" ? (
+                            <>
+                                {!loading && requests.length === 0 && (
+                                    <div className="empty-box">No requests yet in {where}.</div>
+                                )}
+                                <div className="feed">
+                                    {requests.map((r) => (
+                                        <div key={r._id} className="request-card">
+                                            <div className="seller-row">
+                                                <div className="avatar round" style={{ backgroundImage: `url(${r.requester?.avatar || ""})` }} />
+                                                <div>
+                                                    <div className="seller-name">{r.requester?.name}</div>
+                                                    <div className="seller-cat">{r.category || "Request"}</div>
+                                                </div>
+                                            </div>
+                                            <p className="muted">{r.text}</p>
+                                            {r.images?.length > 0 && (
+                                                <div className="items-row">
+                                                    {r.images.map((img, i) => (
+                                                        <div key={i} className="item-thumb" style={{ backgroundImage: `url(${img})` }} />
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            </>
+                        ) : (
+                            <>
+                                {!loading && groups.length === 0 && (
+                                    <div className="empty-box">
+                                        Nothing here yet in {where}. Be the first to post with the + button.
+                                    </div>
+                                )}
+                                <div className={active === "events" ? "feed" : "grid"}>
+                                    {groups.map((g) => (
+                                        <SellerCard key={g.seller.id} group={g} variant={active === "events" ? "feed" : "grid"} />
+                                    ))}
+                                </div>
+                            </>
                         )}
-
-                        <div className={active === "events" ? "feed" : "grid"}>
-                            {groups.map((g) => (
-                                <SellerCard key={g.seller.id} group={g} variant={active === "events" ? "feed" : "grid"} />
-                            ))}
-                        </div>
                     </>
                 )}
             </main>
