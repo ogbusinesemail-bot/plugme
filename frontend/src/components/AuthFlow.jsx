@@ -77,9 +77,11 @@ const AuthFlow = () => {
     }
 
     return (
-        <div className="card pad">
+        <div className="card pad auth-card">
             {step === "form" && (
                 <>
+                    <h2 className="auth-title">Welcome to PlugMe</h2>
+                    <p className="muted small auth-sub">Your campus marketplace. One plug for everything.</p>
                     {/* Two big buttons switch between login and sign up */}
                     <div className="seg">
                         <button className={mode === "login" ? "seg-btn active" : "seg-btn"} onClick={() => setMode("login")}>Login</button>

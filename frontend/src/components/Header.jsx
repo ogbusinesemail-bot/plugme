@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { usePlace } from "../context/PlaceContext"
+import Menu from "./Menu"
 
 const Header = () => {
     const { state, openPicker } = usePlace()
@@ -16,6 +17,7 @@ const Header = () => {
                     <button className="place-btn pill" onClick={openPicker}>
                         {state ? `${state}, Nigeria` : "All Nigeria"}
                     </button>
+                    <Menu />
                 </div>
             </div>
         </header>

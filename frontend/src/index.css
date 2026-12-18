@@ -87,12 +87,12 @@ img { max-width: 100%; }
 .modal-head h2 { font-size: 20px; font-weight: 700; }
 .modal .field-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
 .modal input, .modal select, .modal textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.04); color: var(--text); }
-.modal input:focus, .modal select:focus, .modal textarea:focus { outline: none; border-color: rgba(179,136,252,0.5); }
+.modal input:focus, .modal select:focus, .modal textarea:focus { outline: none; border-color: rgba(255,255,255,0.45); box-shadow: 0 0 0 3px rgba(255,255,255,0.06); }
 .picker-search { width: 100%; padding: 12px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.04); color: var(--text); margin-bottom: 8px; }
-.state-list { display: flex; flex-direction: column; gap: 4px; max-height: 40vh; overflow-y: auto; padding-right: 4px; }
-.state-row { text-align: left; padding: 12px 14px; border: none; border-radius: 12px; background: transparent; color: var(--text); font-size: 15px; width: 100%; }
-.state-row:hover { background: rgba(255,255,255,0.06); }
-.state-row.selected { background: rgba(255,255,255,0.08); font-weight: 600; }
+.state-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 46vh; overflow-y: auto; padding: 2px 4px 2px 2px; }
+.state-row { text-align: center; padding: 12px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.02); color: var(--text); font-size: 14px; width: 100%; transition: background 0.15s, border-color 0.15s; }
+.state-row:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.18); }
+.state-row.selected { background: #f5f5f5; color: #0a0a0a; font-weight: 700; border-color: #f5f5f5; }
 .hint { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
 
 /* ---- cards ---- */
@@ -195,3 +195,21 @@ img { max-width: 100%; }
 .subtab { flex: 1; padding: 8px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); }
 .subtab.active { background: rgba(255,255,255,0.08); color: var(--text); }
 .request-card { background: var(--surface); border-radius: var(--radius); padding: 12px; border: 1px solid var(--line); }
+
+/* ---- ad carousel ---- */
+.ad-wrap { width: 100%; position: relative; }
+.ad-slide { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 16px; overflow: hidden; }
+.ad-img { max-height: 48px; max-width: 180px; object-fit: contain; }
+.ad-brand { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+.ad-tag { font-size: 14px; opacity: 0.8; }
+.ad-dots { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+.ad-dot { width: 6px; height: 6px; border-radius: 50%; border: none; padding: 0; background: rgba(0,0,0,0.3); }
+.ad-dot.active { background: rgba(0,0,0,0.75); width: 16px; border-radius: 3px; }
+
+/* ---- menu ---- */
+.menu-btn { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.menu-btn span { display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--text); }
+.menu-sheet { max-width: 420px; }
+.menu-list { display: flex; flex-direction: column; gap: 4px; }
+.menu-item { padding: 14px 12px; border-radius: 12px; color: var(--text); font-size: 15px; }
+.menu-item:hover { background: rgba(255,255,255,0.06); }

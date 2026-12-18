@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom"
 import { useMeta } from "../hooks/useMeta"
 import { usePlace } from "../context/PlaceContext"
 import TabBar from "../components/TabBar"
+import AdCarousel from "../components/AdCarousel"
 import SellerCard from "../components/SellerCard"
 import AddButton from "../components/AddButton"
 import AddListing from "../components/AddListing"
@@ -70,6 +71,8 @@ const Home = () => {
             />
             <button className="hero-cta" onClick={() => setAdding(true)}>Post a listing</button>
         </div>
+
+            <AdCarousel />
 
             <TabBar tabs={tabs} active={active} onChange={(key) => setParams({ tab: key }, { replace: true })} />
 
