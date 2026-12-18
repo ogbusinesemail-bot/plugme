@@ -1,5 +1,5 @@
 import mongoose from "mongoose"
-import { LEVELS, PROFILE_KINDS } from "../data/options.js"
+import { PROFILE_KINDS } from "../data/options.js"
 
 // A "user" is a CREATOR: someone who posts. Visitors have no account at all.
 // Login is by PHONE NUMBER with a one-time code - there is no password to remember or steal.
@@ -10,10 +10,15 @@ const userSchema = new mongoose.Schema(
         // unique: no two creators share a phone. Stored in international form: 2348012345678.
         phone: { type: String, required: true, unique: true },
 
+        // The creator's chosen username (display name). unique: no two users share it.
+        username: { type: String, required: true, unique: true, trim: true, maxlength: 40 },
+
         // The creator's state (the listing filters use this one field)
         state: { type: String, required: true },
-        department: { type: String, required: true, trim: true, maxlength: 80 },
-        level: { type: String, enum: LEVELS, required: true },
+
+        // Professions the creator lists (e.g. "Teacher", "Designer").
+        // They are plain strings; the search matches against them.
+        professions: { type: [String], default: [] },
 
         // A Cloudinary link, or "" for no profile picture
         avatar: { type: String, default: "" },

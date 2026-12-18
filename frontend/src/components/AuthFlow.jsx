@@ -9,11 +9,11 @@ import { useMeta } from "../hooks/useMeta"
 //   step "form" -> the user types their details and taps "Send code"
 //   step "code" -> the user types the 6 digits and taps "Verify"
 //
-// Sign up fields: name, phone, state, department, level.
+// Sign up fields: name, phone, username, state, professions (comma separated).
 // Login field:    phone only.
 const AuthFlow = () => {
     const { login } = useAuth()
-    const { states, levels, loading, error: metaError } = useMeta()
+    const { states, loading, error: metaError } = useMeta()
 
     // "login" or "signup" - which form to show
     const [mode, setMode] = useState("login")
@@ -45,7 +45,7 @@ const AuthFlow = () => {
             // Signup sends the whole profile; login sends only the phone.
             // The server checks everything and answers with a clean "message" if something is wrong.
             const body = mode === "signup"
-                ? { phone, purpose: "signup", name, state, department, level }
+                ? { phone, purpose: "signup", name, username, state, professions: professions.split(",").map((x) => x.trim()).filter(Boolean) }
                 : { phone, purpose: "login" }
 
             const res = await API.post("/user/send-code", body)
@@ -121,19 +121,20 @@ const AuthFlow = () => {
                                 </select>
 
                                 <input
-                                    placeholder="Department"
-                                    value={department}
-                                    maxLength={80}
-                                    onChange={(e) => setDepartment(e.target.value)}
+                                    placeholder="Username"
+                                    value={username}
+                                    maxLength={40}
+                                    onChange={(e) => setUsername(e.target.value)}
                                     required
                                 />
 
-                                <select value={level} onChange={(e) => setLevel(e.target.value)} required>
-                                    <option value="">Select level</option>
-                                    {levels.map((l) => (
-                                        <option key={l} value={l}>{l}</option>
-                                    ))}
-                                </select>
+                                <input
+                                    placeholder="Professions (comma separated, e.g. Teacher, Designer)"
+                                    value={professions}
+                                    maxLength={200}
+                                    onChange={(e) => setProfessions(e.target.value)}
+                                    required
+                                />
                             </>
                         )}
 

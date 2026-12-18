@@ -4,7 +4,7 @@ import User from "../models/User.js"
 import Otp from "../models/Otp.js"
 import { isFilled, normalizePhone, isValidImageUrl, isValidTime } from "../utils/validate.js"
 import { isValidState } from "../data/states.js"
-import { LEVELS, PROFILE_KINDS } from "../data/options.js"
+import { PROFILE_KINDS } from "../data/options.js"
 import { sendSmsCode } from "../utils/sms.js"
 
 // Token containing the creator's id, signed with JWT_SECRET so nobody can fake one.
@@ -16,11 +16,11 @@ const safeUser = (user) => ({
     id: user._id,
     name: user.name,
     phone: user.phone,
+    username: user.username,
     state: user.state,
-    department: user.department,
-    level: user.level,
     avatar: user.avatar,
     bio: user.bio,
+    professions: user.professions,
     numbers: user.numbers,
     profiles: user.profiles,
 })
@@ -188,18 +188,21 @@ const parseProfile = (body, isCreate) => {
         data.state = body.state
     }
 
-    if (isCreate || has("level")) {
-        if (!LEVELS.includes(body.level)) {
-            return { error: "Please choose your level" }
+    if (isCreate || has("username")) {
+        if (!isFilled(body.username) || body.username.trim().length < 2 || body.username.trim().length > 40) {
+            return { error: "Username is required (2 to 40 characters)" }
         }
-        data.level = body.level
+        data.username = body.username.trim()
     }
 
-    if (isCreate || has("department")) {
-        if (!isFilled(body.department) || body.department.trim().length < 2 || body.department.trim().length > 80) {
-            return { error: "Department is required (2 to 80 characters)" }
+    // Professions: optional strings, e.g. ["Teacher", "Designer"].
+    // Each must be a short string; the profile search matches these.
+    if (isCreate || has("professions")) {
+        const list = Array.isArray(body.professions) ? body.professions : []
+        if (list.length > 0 && list.some((p) => typeof p !== "string" || p.trim().length === 0)) {
+            return { error: "Professions must be non-empty strings" }
         }
-        data.department = body.department.trim()
+        data.professions = list.map((p) => p.trim()).filter(Boolean)
     }
 
     // "" removes the picture. Otherwise it must be an image uploaded to OUR Cloudinary.

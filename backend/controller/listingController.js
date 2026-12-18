@@ -29,10 +29,22 @@ const getListings = async (req, res) => {
 
         // Newest first. The seller is "populated": MongoDB swaps the seller id for the
         // seller's name and photo, so the frontend doesn't need a second request.
-        const listings = await Listing.find(query)
+        // For search (q), filter in JS so we can match the seller's username and professions too.
+        let listings = await Listing.find(query)
             .sort({ createdAt: -1 })
             .limit(200)
-            .populate("seller", "name avatar")
+            .populate("seller", "name avatar username professions")
+
+        if (q && q.trim()) {
+            const term = q.trim().toLowerCase()
+            const rx = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i")
+            const matched = listings.filter((l) => {
+                if (!l.seller) return false
+                const sellerText = [l.seller.username, ...(l.seller.professions || [])].join(" ").toLowerCase()
+                return [l.title, l.description, l.category, seller.username, ...(l.seller.professions || [])].join(" ").toLowerCase().includes(term) || sellerText.includes(term)
+            })
+            listings = matched
+        }
 
         // Group into one card per seller. A Map keeps insertion order, so sellers appear
         // by the order of their newest item.

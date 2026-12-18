@@ -40,8 +40,8 @@ const ensureUsers = async () => {
                 name: `Demo user in ${state}`,
                 phone: `23480123456${String(i + 1).padStart(2, "0")}`,
                 state,
-                department: "Computer Science",
-                level: "400",
+                username: `demo${i + 1}`,
+                professions: ["Student"],
             })
         }
         users[state] = user
