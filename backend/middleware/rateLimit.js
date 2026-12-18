@@ -1,4 +1,4 @@
-import rateLimit from "express-rate-limit"
+import rateLimit, { ipKeyGenerator } from "express-rate-limit"
 
 // Counts requests in a time window. Over the limit, the user gets 429 "Too Many Requests".
 const makeLimiter = ({ minutes, limit, message, ...extra }) =>
@@ -60,7 +60,7 @@ export const codeLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     message: { message: "Too many codes requested. Wait 15 minutes and try again." },
-    keyGenerator: (req) => String(req.body.phone || req.ip),
+    keyGenerator: (req) => String(req.body.phone || ipKeyGenerator(req)),
 })
 
 // General cap on every API request. Deliberately high: many students share one campus Wi-Fi IP.
